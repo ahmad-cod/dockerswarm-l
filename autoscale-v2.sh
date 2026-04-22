@@ -14,7 +14,8 @@ do
   # Get current replicas
   CURRENT=$(docker service ls --filter name=$SERVICE --format "{{.Replicas}}" | cut -d'/' -f1)
 
-  echo "Load: $LOAD% | Current replicas: $CURRENT"
+  echo "$(date) | Load: $LOAD | Current replicas: $CURRENT"
+  echo "$(date) | Load: $LOAD | Replicas: $CURRENT" >> autoscale.log
 
   # Scale up Condition
   if [ $LOAD -gt 70 ] && [ $CURRENT -lt $MAX_REPLICAS ]; then
